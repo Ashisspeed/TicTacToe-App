@@ -1,41 +1,37 @@
 public class TicTacToe {
-    // ... existing variables (board, symbols, etc.) ...
+    // ... existing variables ...
 
     public static void main(String[] args) {
         char[][] board = new char[3][3];
         initializeBoard(board);
 
-        // Example of a game loop snippet
-        boolean moveMade = false;
-        while (!moveMade) {
-            int slot = getUserInput();
+        // Example: Placing a move for the current player
+        int chosenSlot = 5; // Assume this came from UC3 or Computer Logic
+        char currentSymbol = 'X';
 
-            // UC5: Validate the move before placing it
-            if (isValidMove(board, slot)) {
-                placeMove(board, slot, playerSymbol);
-                moveMade = true;
-            } else {
-                System.out.println("Invalid move! Slot " + slot + " is out of bounds or already taken.");
-            }
-        }
+        // UC6: Update the board state
+        placeMove(board, chosenSlot, currentSymbol);
+
         displayBoard(board);
     }
 
-    // UC5: The Validation Method
-    public static boolean isValidMove(char[][] board, int slot) {
-        // 1. Check if slot is within the 1-9 range
-        if (slot < 1 || slot > 9) {
-            return false;
-        }
-
-        // Convert slot to indices to check the actual board
+    /**
+     * UC6: Reusable method to update the board state.
+     * @param board The 3x3 game grid
+     * @param slot The position (1-9)
+     * @param symbol The character to place ('X' or 'O')
+     */
+    public static void placeMove(char[][] board, int slot, char symbol) {
+        // Mapping logic (from UC4)
         int index = slot - 1;
         int row = index / 3;
         int col = index % 3;
 
-        // 2. Check if the cell is empty (contains '-')
-        return board[row][col] == '-';
+        // The State Update: This is the core of UC6
+        board[row][col] = symbol;
+
+        System.out.println("Board updated: " + symbol + " placed at slot " + slot);
     }
 
-    // ... placeMove and other methods ...
+    // ... other helper methods ...
 }
