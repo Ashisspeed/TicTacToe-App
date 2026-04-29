@@ -1,13 +1,37 @@
-public class TicTacToe {
-    public static void main(String[] args) {
-        // Create a 3x3 character array
-        char[][] board = new char[3][3];
+import java.util.Random;
 
-        // UC1: Initialize the board with '-'
+public class TicTacToe {
+    // Game State Variables
+    static char playerSymbol;
+    static char computerSymbol;
+    static String currentPlayer;
+
+    public static void main(String[] args) {
+        char[][] board = new char[3][3];
         initializeBoard(board);
 
-        // UC1: Display the empty board
-        displayBoard(board);
+        // UC2: Perform Toss
+        tossToStart();
+
+        System.out.println("Toss result: " + currentPlayer + " starts first.");
+        System.out.println("User Symbol: " + playerSymbol);
+        System.out.println("Computer Symbol: " + computerSymbol);
+    }
+
+    public static void tossToStart() {
+        Random random = new Random();
+        // Generates 0 or 1
+        int toss = random.nextInt(2);
+
+        if (toss == 0) {
+            currentPlayer = "User";
+            playerSymbol = 'X';
+            computerSymbol = 'O';
+        } else {
+            currentPlayer = "Computer";
+            computerSymbol = 'X';
+            playerSymbol = 'O';
+        }
     }
 
     public static void initializeBoard(char[][] board) {
@@ -15,18 +39,6 @@ public class TicTacToe {
             for (int j = 0; j < 3; j++) {
                 board[i][j] = '-';
             }
-        }
-    }
-
-    public static void displayBoard(char[][] board) {
-        System.out.println("Current Board:");
-        for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 3; j++) {
-                // Print the cell value and a space for formatting
-                System.out.print(board[i][j] + " ");
-            }
-            // Move to the next line after each row
-            System.out.println();
         }
     }
 }
