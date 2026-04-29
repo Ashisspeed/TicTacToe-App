@@ -1,62 +1,29 @@
 public class TicTacToe {
-    static boolean isGameRunning = true;
 
-    public static void main(String[] args) {
-        char[][] board = new char[3][3];
-        initializeBoard(board);
-        tossToStart();
-
-        // UC8: The Main Game Loop
-        while (isGameRunning) {
-            displayBoard(board);
-            System.out.println("\nIt's " + currentPlayer + "'s turn.");
-
-            if (currentPlayer.equals("User")) {
-                int slot = getUserInput();
-                // Ensure move is valid (UC5)
-                while (!isValidMove(board, slot)) {
-                    System.out.println("Invalid move, try again.");
-                    slot = getUserInput();
-                }
-                placeMove(board, slot, playerSymbol);
-            } else {
-                computerMove(board); // From UC7
-            }
-
-            // Check for Win or Draw
-            if (checkWin(board)) {
-                displayBoard(board);
-                System.out.println("Congratulations! " + currentPlayer + " wins!");
-                isGameRunning = false;
-            } else if (isBoardFull(board)) {
-                displayBoard(board);
-                System.out.println("It's a draw!");
-                isGameRunning = false;
-            } else {
-                // UC8: Switch turn if game continues
-                switchTurn();
-            }
-        }
-    }
-
-    // UC8: Turn Switching Logic
-    public static void switchTurn() {
-        if (currentPlayer.equals("User")) {
-            currentPlayer = "Computer";
-        } else {
-            currentPlayer = "User";
-        }
-    }
-
-    // UC8: Placeholder for Full Board Check
-    public static boolean isBoardFull(char[][] board) {
+    // UC9: Method to check if the current player has won
+    public static boolean checkWin(char[][] board) {
+        // Check Rows and Columns using a single loop
         for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 3; j++) {
-                if (board[i][j] == '-') return false;
+            // Check Row i: [i][0], [i][1], [i][2]
+            if (board[i][0] != '-' && board[i][0] == board[i][1] && board[i][1] == board[i][2]) {
+                return true;
+            }
+            // Check Column i: [0][i], [1][i], [2][i]
+            if (board[0][i] != '-' && board[0][i] == board[1][i] && board[1][i] == board[2][i]) {
+                return true;
             }
         }
-        return true;
-    }
 
-    // Note: checkWin(board) logic will be detailed in UC9
+        // Check Diagonal 1: [0][0], [1][1], [2][2]
+        if (board[0][0] != '-' && board[0][0] == board[1][1] && board[1][1] == board[2][2]) {
+            return true;
+        }
+
+        // Check Diagonal 2: [0][2], [1][1], [2][0]
+        if (board[0][2] != '-' && board[0][2] == board[1][1] && board[1][1] == board[2][0]) {
+            return true;
+        }
+
+        return false; // No winner found yet
+    }
 }
