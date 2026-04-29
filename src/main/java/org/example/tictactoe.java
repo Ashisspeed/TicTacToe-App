@@ -1,54 +1,62 @@
-import java.util.Random;
-
 public class TicTacToe {
-    static char computerSymbol;
-    static Random random = new Random();
+    static boolean isGameRunning = true;
 
     public static void main(String[] args) {
         char[][] board = new char[3][3];
         initializeBoard(board);
+        tossToStart();
 
-        // Assume it's the computer's turn
-        computerMove(board);
+        // UC8: The Main Game Loop
+        while (isGameRunning) {
+            displayBoard(board);
+            System.out.println("\nIt's " + currentPlayer + "'s turn.");
 
-        displayBoard(board);
-    }
-
-    // UC7: Computer's Random Move Logic
-    public static void computerMove(char[][] board) {
-        int computerSlot;
-        boolean moved = false;
-
-        System.out.println("Computer is thinking...");
-
-        // Loop until a valid (empty) slot is found
-        do {
-            // nextInt(9) gives 0-8, so we add 1 to get 1-9
-            computerSlot = random.nextInt(9) + 1;
-
-            if (isValidMove(board, computerSlot)) {
-                placeMove(board, computerSlot, computerSymbol);
-                moved = true;
+            if (currentPlayer.equals("User")) {
+                int slot = getUserInput();
+                // Ensure move is valid (UC5)
+                while (!isValidMove(board, slot)) {
+                    System.out.println("Invalid move, try again.");
+                    slot = getUserInput();
+                }
+                placeMove(board, slot, playerSymbol);
+            } else {
+                computerMove(board); // From UC7
             }
-            // If isValidMove is false, the loop runs again
-        } while (!moved);
+
+            // Check for Win or Draw
+            if (checkWin(board)) {
+                displayBoard(board);
+                System.out.println("Congratulations! " + currentPlayer + " wins!");
+                isGameRunning = false;
+            } else if (isBoardFull(board)) {
+                displayBoard(board);
+                System.out.println("It's a draw!");
+                isGameRunning = false;
+            } else {
+                // UC8: Switch turn if game continues
+                switchTurn();
+            }
+        }
     }
 
-    // Reuse UC5 logic
-    public static boolean isValidMove(char[][] board, int slot) {
-        if (slot < 1 || slot > 9) return false;
-        int row = (slot - 1) / 3;
-        int col = (slot - 1) % 3;
-        return board[row][col] == '-';
+    // UC8: Turn Switching Logic
+    public static void switchTurn() {
+        if (currentPlayer.equals("User")) {
+            currentPlayer = "Computer";
+        } else {
+            currentPlayer = "User";
+        }
     }
 
-    // Reuse UC6 logic
-    public static void placeMove(char[][] board, int slot, char symbol) {
-        int row = (slot - 1) / 3;
-        int col = (slot - 1) % 3;
-        board[row][col] = symbol;
-        System.out.println("Computer placed " + symbol + " in slot " + slot);
+    // UC8: Placeholder for Full Board Check
+    public static boolean isBoardFull(char[][] board) {
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                if (board[i][j] == '-') return false;
+            }
+        }
+        return true;
     }
 
-    // ... other methods ...
+    // Note: checkWin(board) logic will be detailed in UC9
 }
